@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Glamsport · Feedback ordine Amazon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#04140d);--ink:light-dark(#0b0b10,#eef7f2);--mut:light-dark(#4a5550,#a9bdb3);--acc:#00a86b;--pink:light-dark(#ffd6e0,#3a1d26);--card:light-dark(#f3faf6,#0b2419);--line:light-dark(#d4e6dc,#1d3b2d)}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:900px;margin:0 auto}
+.top{background:var(--acc);color:#fff;padding-top:calc(env(safe-area-inset-top,0px) + 2.4rem)}
+.brand{font-weight:800;font-size:18px;letter-spacing:-.01em;opacity:.95}
+h1{font-weight:800;font-size:clamp(32px,6vw,48px);line-height:1.05;letter-spacing:-.02em;margin:.4em 0 .3em}
+.top p{margin:0;max-width:60ch;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin-top:8px}
+.c{display:flex;align-items:center;gap:14px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);text-decoration:none;min-height:72px}
+.c:hover,.c:focus-visible{border-color:var(--acc);outline:2px solid var(--acc);outline-offset:0}
+.flag{width:44px;height:30px;border-radius:4px;flex:none;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+.flag svg{display:block;width:100%;height:100%}
+.c b{display:block;font-size:17px;font-weight:600}
+.c span{color:var(--mut);font-size:14px}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:28px}
+.how div{background:var(--pink);border-radius:12px;padding:16px}
+.how strong{display:block;font-size:28px;font-weight:800;line-height:1}
+.note{color:var(--mut);font-size:14px;margin-top:18px}
+</style>
+</head>
+<body>
+<section class="band top">
+  <div class="wrap">
+    <div class="brand">GLAMSPORT.IT</div>
+    <h1 id="t_h">Com'è andato il tuo ordine?</h1>
+    <p id="t_p">Scegli il tuo paese: si apre la pagina di Amazon dove puoi lasciare il feedback sul venditore. Bastano 30 secondi.</p>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    <div class="grid" id="grid"></div>
+    <div class="how">
+      <div><strong>1</strong><span id="t_s1">Tocca il tuo paese qui sopra</span></div>
+      <div><strong>2</strong><span id="t_s2">Accedi ad Amazon se richiesto</span></div>
+      <div><strong>3</strong><span id="t_s3">Trova l'ordine Glamsport e lascia il feedback sul venditore</span></div>
+    </div>
+    <p class="note" id="t_n">Problemi con l'ordine? Scrivici dai messaggi Amazon (I miei ordini › Contatta il venditore): rispondiamo in giornata.</p>
+  </div>
+</section>
+<script>
+{
+  const F = {
+    it: '<svg viewBox="0 0 3 2" preserveAspectRatio="none"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce2b37"/></svg>',
+    de: '<svg viewBox="0 0 5 3" preserveAspectRatio="none"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#dd0000"/><rect y="2" width="5" height="1" fill="#ffce00"/></svg>',
+    fr: '<svg viewBox="0 0 3 2" preserveAspectRatio="none"><rect width="1" height="2" fill="#0055a4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ef4135"/></svg>',
+    es: '<svg viewBox="0 0 3 2" preserveAspectRatio="none"><rect width="3" height="2" fill="#aa151b"/><rect y=".5" width="3" height="1" fill="#f1bf00"/></svg>',
+    nl: '<svg viewBox="0 0 3 2" preserveAspectRatio="none"><rect width="3" height=".67" fill="#ae1c28"/><rect y=".67" width="3" height=".67" fill="#fff"/><rect y="1.33" width="3" height=".67" fill="#21468b"/></svg>',
+    be: '<svg viewBox="0 0 3 2" preserveAspectRatio="none"><rect width="1" height="2" fill="#000"/><rect x="1" width="1" height="2" fill="#fae042"/><rect x="2" width="1" height="2" fill="#ed2939"/></svg>',
+    ie: '<svg viewBox="0 0 3 2" preserveAspectRatio="none"><rect width="1" height="2" fill="#169b62"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ff883e"/></svg>',
+    se: '<svg viewBox="0 0 16 10" preserveAspectRatio="none"><rect width="16" height="10" fill="#006aa7"/><rect x="5" width="2" height="10" fill="#fecc00"/><rect y="4" width="16" height="2" fill="#fecc00"/></svg>',
+    pl: '<svg viewBox="0 0 8 5" preserveAspectRatio="none"><rect width="8" height="2.5" fill="#fff"/><rect y="2.5" width="8" height="2.5" fill="#dc143c"/></svg>'
+  };
+  const P = [
+    ['it','Italia','Lascia un feedback','https://www.amazon.it/hz/feedback'],
+    ['de','Deutschland','Verkäufer bewerten','https://www.amazon.de/hz/feedback'],
+    ['fr','France','Évaluer le vendeur','https://www.amazon.fr/hz/feedback'],
+    ['es','España','Valorar al vendedor','https://www.amazon.es/hz/feedback'],
+    ['nl','Nederland','Verkoper beoordelen','https://www.amazon.nl/hz/feedback'],
+    ['be','Belgique / België','Évaluer le vendeur','https://www.amazon.com.be/hz/feedback'],
+    ['ie','Ireland','Leave seller feedback','https://www.amazon.ie/hz/feedback'],
+    ['se','Sverige','Betygsätt säljaren','https://www.amazon.se/hz/feedback'],
+    ['pl','Polska','Oceń sprzedawcę','https://www.amazon.pl/hz/feedback']
+  ];
+  const T = {
+    it: ["Com'è andato il tuo ordine?", "Scegli il tuo paese: si apre la pagina di Amazon dove puoi lasciare il feedback sul venditore. Bastano 30 secondi.", "Tocca il tuo paese qui sopra", "Accedi ad Amazon se richiesto", "Trova l'ordine Glamsport e lascia il feedback sul venditore", "Problemi con l'ordine? Scrivici dai messaggi Amazon (I miei ordini › Contatta il venditore): rispondiamo in giornata."],
+    de: ["Wie war Ihre Bestellung?", "Wählen Sie Ihr Land: Es öffnet sich die Amazon-Seite, auf der Sie den Verkäufer bewerten können. Dauert nur 30 Sekunden.", "Tippen Sie oben auf Ihr Land", "Melden Sie sich bei Amazon an, falls nötig", "Suchen Sie die Glamsport-Bestellung und bewerten Sie den Verkäufer", "Probleme mit der Bestellung? Schreiben Sie uns über Amazon-Nachrichten (Meine Bestellungen › Verkäufer kontaktieren): Wir antworten am selben Tag."],
+    fr: ["Comment s'est passée votre commande ?", "Choisissez votre pays : la page Amazon s'ouvre pour évaluer le vendeur. Cela prend 30 secondes.", "Touchez votre pays ci-dessus", "Connectez-vous à Amazon si besoin", "Trouvez la commande Glamsport et évaluez le vendeur", "Un problème avec la commande ? Écrivez-nous via la messagerie Amazon (Vos commandes › Contacter le vendeur) : nous répondons dans la journée."],
+    es: ["¿Qué tal fue tu pedido?", "Elige tu país: se abre la página de Amazon donde puedes valorar al vendedor. Solo 30 segundos.", "Toca tu país aquí arriba", "Inicia sesión en Amazon si te lo pide", "Busca el pedido de Glamsport y valora al vendedor", "¿Algún problema con el pedido? Escríbenos por los mensajes de Amazon (Mis pedidos › Contactar con el vendedor): respondemos en el día."],
+    nl: ["Hoe was je bestelling?", "Kies je land: de Amazon-pagina opent waar je de verkoper kunt beoordelen. Duurt 30 seconden.", "Tik hierboven op je land", "Log in bij Amazon als dat nodig is", "Zoek de Glamsport-bestelling en beoordeel de verkoper", "Problemen met de bestelling? Stuur ons een bericht via Amazon (Mijn bestellingen › Contact met verkoper): we antwoorden dezelfde dag."],
+    en: ["How was your order?", "Choose your country: the Amazon page opens where you can leave seller feedback. It takes 30 seconds.", "Tap your country above", "Sign in to Amazon if asked", "Find the Glamsport order and leave seller feedback", "Any problem with the order? Message us through Amazon (Your Orders › Contact seller): we reply the same day."],
+    sv: ["Hur gick din beställning?", "Välj ditt land: Amazon-sidan öppnas där du kan betygsätta säljaren. Det tar 30 sekunder.", "Tryck på ditt land ovan", "Logga in på Amazon om det behövs", "Hitta Glamsport-beställningen och betygsätt säljaren", "Problem med beställningen? Skriv till oss via Amazon-meddelanden (Mina beställningar › Kontakta säljaren): vi svarar samma dag."],
+    pl: ["Jak minęło Twoje zamówienie?", "Wybierz swój kraj: otworzy się strona Amazon, na której możesz ocenić sprzedawcę. To tylko 30 sekund.", "Dotknij swojego kraju powyżej", "Zaloguj się do Amazon, jeśli trzeba", "Znajdź zamówienie Glamsport i oceń sprzedawcę", "Problem z zamówieniem? Napisz do nas przez wiadomości Amazon (Moje zamówienia › Skontaktuj się ze sprzedawcą): odpowiadamy tego samego dnia."]
+  };
+  const L = (navigator.languages && navigator.languages[0] || navigator.language || 'it').toLowerCase();
+  const lang = L.slice(0, 2);
+  const tx = T[lang] || T.en;
+  ['t_h','t_p','t_s1','t_s2','t_s3','t_n'].forEach((id, i) => { document.getElementById(id).textContent = tx[i]; });
+  document.documentElement.lang = T[lang] ? lang : 'en';
+  const first = { it: 'it', de: 'de', fr: L.endsWith('-be') ? 'be' : 'fr', es: 'es', nl: L.endsWith('-be') ? 'be' : 'nl', en: 'ie', sv: 'se', pl: 'pl' }[lang];
+  if (first) P.sort((a, b) => (b[0] === first) - (a[0] === first));
+  document.getElementById('grid').innerHTML = P.map(p =>
+    '<a class="c" href="' + p[3] + '" rel="noopener"><div class="flag">' + F[p[0]] + '</div><div><b>' + p[1] + '</b><span>' + p[2] + '</span></div></a>'
+  ).join('');
+}
+</script>
+</body>
+</html>
